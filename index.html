@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3e31fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ספרדית">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<title>ספרדית של מגרש</title>
+<meta name="claude:search" content="A phone-first study app for learning football Spanish through Real Madrid, with Hebrew translations and Hebrew-letter pronunciation. Browse topics such as match vocabulary, club culture, the 2026/27 squad, LaLiga teams and stadiums, coaches, rivalries and press-conference phrases; hear each word spoken, flip flashcards, run a hands-free listening loop and take quizzes. Clean white interface in electric blue with 30px rounded outline cards, a pill progress bar and a single custom sans in two sizes, in the style of a club mobile app.">
+<style>
+@font-face{font-family:"The Basics";src:url(fonts/TheBasics-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"The Basics";src:url(fonts/TheBasics-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"The Basics";src:url(fonts/TheBasics-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--f:"The Basics",system-ui,sans-serif;--bg:light-dark(#ffffff,#0b0a24);--card:light-dark(#ffffff,#141238);--ink:light-dark(#000000,#f4f3ff);--mut:light-dark(#5d5a7a,#aaa6d6);--blue:light-dark(#3e31fa,#8a82ff);--tint:light-dark(#3e31fa33,#3e31fa55);--sh:0 4px 24.3px light-dark(#3e31fa33,#00000066);--ok:light-dark(#0e8a5f,#4fd1a5);--bad:light-dark(#e0263b,#ff8a95);--r:30px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.35 var(--f);overflow-x:clip}
+.es{direction:ltr;unicode-bidi:isolate}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:430px;margin:0 auto;padding:0 25px}
+.pl{display:inline-block;border:2px solid var(--blue);background:var(--tint);color:var(--blue);border-radius:var(--r);padding:3px 12px;font:500 16px/1.3 var(--f);direction:ltr;unicode-bidi:isolate}
+.cap{font:400 16px/1 var(--f);text-transform:uppercase;letter-spacing:.02em;color:var(--blue);direction:ltr}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:14px 0 0}
+.top{display:flex;align-items:center;gap:14px}
+.crest{flex:none;width:43px;height:60px;background:var(--blue);-webkit-mask:url(img/crest.png) center/contain no-repeat;mask:url(img/crest.png) center/contain no-repeat}
+.top .lab{display:flex;flex-direction:column;gap:4px}
+.top .lab span:first-child{font-size:16px;color:var(--ink);direction:ltr;text-align:right}
+h1{font:700 32px/1 var(--f);margin:22px 0 6px;letter-spacing:-.01em}
+h1 b{color:var(--blue);font-weight:700}
+.lead{color:var(--mut);margin:0 0 18px;font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.track{flex:1;height:8px;border-radius:var(--r);background:var(--tint);overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);border-radius:var(--r);transition:width .4s}
+.prog b{font:700 16px/1 var(--f);color:var(--blue);direction:ltr}
+.potd{border:2px solid var(--blue);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.potd .cap{grid-column:1/-1;margin-bottom:6px;text-align:right}
+.potd .w{font:700 32px/1 var(--f);color:var(--blue);direction:ltr;text-align:right;letter-spacing:-.01em}
+.potd .t{font-weight:500;font-size:16px}.potd .p{font-size:16px;color:var(--mut)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{height:50px;border-radius:var(--r);border:2px solid transparent;background:none;font-weight:500;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+</style>
+<header class="wrap">
+  <div class="top">
+    <div class="crest" role="img" aria-label="Real Madrid"></div>
+    <div class="lab"><span>real madrid</span><span class="cap">ESPAÑOL DE FÚTBOL</span></div>
+  </div>
+  <h1>ספרדית של <b>מגרש</b></h1>
+  <p class="lead">מילים, ביטויים, סגל, יריבויות וראיונות — עונת 2026/27</p>
+  <div class="prog"><div class="track"><div class="fill" id="arc"></div></div><b id="pct">0%</b></div>
+  <div class="potd">
+    <span class="cap">PALABRA DEL DÍA · מילת היום</span>
+    <div><div class="w" id="hw"></div><div class="t" id="ht"></div><div class="p" id="hp"></div></div>
+    <button class="say" id="hsay" aria-label="השמע"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+  </div>
+</header>
+<nav class="tabs" role="tablist"><div class="wrap"><div class="seg">
+  <button role="tab" data-v="learn" aria-selected="true">נושאים</button>
+  <button role="tab" data-v="cards" aria-selected="false">כרטיסיות</button>
+  <button role="tab" data-v="quiz" aria-selected="false">חידון</button>
+</div></div></nav>
+
+<style>
+main{padding:4px 0 60px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -25px 18px;padding:2px 25px;scrollbar-width:none}
+.chips button{flex:none;height:44px;padding:0 18px;border-radius:var(--r);border:2px solid var(--tint);background:none;font-weight:500;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttl h2{font:700 32px/1.05 var(--f);margin:0;direction:ltr;color:var(--ink)}
+.intro{color:var(--mut);font-size:16px;margin:8px 0 14px}
+.search{width:100%;height:50px;font-size:16px;padding:0 20px;border-radius:var(--r);border:2px solid var(--tint);background:var(--bg);margin-bottom:16px}
+.search:focus{border-color:var(--blue);background:var(--tint);outline:none}
+#list{display:grid;gap:16px}
+.item{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.item .w{font:700 16px/1.1 var(--f);text-align:right}
+.item .p{color:var(--mut);font-size:16px}
+.item .t{font-weight:500;color:var(--blue);margin-top:2px}
+.item .ex{grid-column:1/-1;margin-top:12px;padding:12px 16px;border-radius:20px;background:var(--tint);font-size:16px;color:var(--ink)}
+.item .ex .es{display:block;font:500 16px/1.25 var(--f);color:var(--blue);text-align:right;margin-bottom:2px}
+.item .note{grid-column:1/-1;font-size:16px;color:var(--mut);margin-top:8px}
+.item .note .pl{margin:0}
+.btns{display:flex;flex-direction:column;gap:8px}
+.say,.star{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:none;color:var(--blue);font-size:16px;display:grid;place-items:center;font-weight:700}
+.star[aria-pressed=true]{background:var(--blue);color:#fff}
+</style>
+<main class="wrap">
+<section id="v-learn">
+  <div class="chips" id="chips"></div>
+  <div class="ttl"><h2 id="ctitle"></h2><span class="pl" id="ccount"></span></div>
+  <p class="intro" id="intro"></p>
+  <input class="search" id="q" type="search" placeholder="חיפוש בעברית או בספרדית…" aria-label="חיפוש">
+  <div id="list"></div>
+</section>
+
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+select{height:50px;padding:0 18px;border-radius:var(--r);border:2px solid var(--blue);background:var(--tint);color:var(--blue);font-weight:500;font-size:16px;flex:1 1 170px}
+.pill{height:50px;padding:0 18px;border-radius:var(--r);border:2px solid var(--blue);background:none;color:var(--blue);font-weight:500}
+.pill[aria-pressed=true]{background:var(--blue);color:#fff}
+.flash{width:100%;aspect-ratio:1;border:2px solid var(--blue);border-radius:var(--r);background:var(--bg);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 24px}
+.flash .w{font:700 32px/1 var(--f);color:var(--blue);letter-spacing:-.01em}
+.flash .p{color:var(--mut);margin-top:8px}
+.flash .back{margin-top:18px;padding-top:16px;border-top:2px solid var(--tint);width:100%}
+.flash .back .t{font:700 16px/1.2 var(--f)}
+.flash .back .es{display:block;font:500 16px/1.25 var(--f);color:var(--blue);margin-top:8px}
+.flash .back .he{color:var(--mut);font-size:16px}
+.flash .hint{position:absolute;bottom:18px;font-size:16px;color:var(--mut)}
+.flash .cnt{position:absolute;top:18px;inset-inline-end:20px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts button{height:50px;border-radius:var(--r);border:2px solid var(--blue);background:none;color:var(--blue);font-weight:500}
+.acts .yes{background:var(--blue);color:#fff}
+.loop{margin-top:18px;border-radius:var(--r);box-shadow:var(--sh);background:var(--card);padding:20px 22px;font-size:16px;color:var(--mut)}
+.loop b{display:block;font:700 16px/1.1 var(--f);color:var(--ink);margin-bottom:4px}
+.big{width:100%;height:76px;border-radius:var(--r);border:2px solid var(--blue);background:none;color:var(--blue);font:700 16px/1 var(--f);margin-top:14px}
+.big[aria-pressed=true]{background:var(--blue);color:#fff}
+</style>
+<section id="v-cards" hidden>
+  <div class="bar">
+    <select id="fcat" aria-label="נושא לכרטיסיות"></select>
+    <button class="pill" id="fonly" aria-pressed="false">רק מה שלא למדתי</button>
+  </div>
+  <button class="flash" id="flash" aria-live="polite"></button>
+  <div class="acts">
+    <button id="fno">עוד לא</button>
+    <button id="fsay">השמע</button>
+    <button id="fyes" class="yes">יודע</button>
+  </div>
+  <div class="loop">
+    <b>מצב נסיעה</b>
+    הטלפון מקריא כל מילה ומשפט דוגמה בספרדית, מחכה ועובר לבאה. מתאים לאוטובוס, לרכבת ולהליכה, עם אוזניות.
+    <button class="big" id="loop" aria-pressed="false">הפעל האזנה</button>
+    <button class="pill" id="slow" aria-pressed="false" style="margin-top:10px;width:100%">קצב איטי</button>
+  </div>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:var(--mut);font-size:16px}
+.qbox{border:2px solid var(--blue);border-radius:var(--r);padding:24px 20px}
+.qbox .w{font:700 32px/1.05 var(--f);color:var(--blue);text-align:center}
+.qbox .w:lang(he){font:700 32px/1.1 var(--f);color:var(--ink)}
+.qbox .qq{text-align:center;margin-bottom:12px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{height:auto;min-height:50px;text-align:start;padding:10px 20px;border-radius:var(--r);border:2px solid var(--tint);background:none;font-weight:500;font-size:16px}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.qnext{margin-top:16px;width:100%;height:76px;border-radius:var(--r);border:0;background:var(--blue);color:#fff;font:700 16px/1 var(--f)}
+.score{text-align:center;padding:24px 10px}
+.score .big{all:unset;display:block;font:700 32px/1 var(--f);color:var(--blue)}
+</style>
+<section id="v-quiz" hidden>
+  <div class="bar">
+    <select id="qcat" aria-label="נושא לחידון"></select>
+    <button class="pill" id="qdir" aria-pressed="false">ספרדית ← עברית</button>
+  </div>
+  <div id="quiz"></div>
+</section>
+</main>
+
+ 
+<script>
+{
+// [ספרדית, עברית, הגייה, דוגמה בספרדית, תרגום הדוגמה, הערה]
+const C=[
+{id:'base',es:'Lo básico',tag:'Vocabulario / יסודות',n:'מילות יסוד',i:'המילים שתשמעו בכל שידור, כתבה ותקציר משחק.',d:[
+['el partido','המשחק','אֶל פַּרְטִידוֹ','El partido empieza a las nueve.','המשחק מתחיל בתשע.'],
+['el equipo','הקבוצה','אֶל אֶקִיפּוֹ','Es el mejor equipo del mundo.','זו הקבוצה הטובה בעולם.'],
+['el gol','השער / הגול','אֶל גוֹל','Mbappé marcó el primer gol.','אמבפה כבש את השער הראשון.'],
+['marcar','לכבוש / להבקיע','מַרְקַר','Vinícius marca en el minuto diez.','ויניסיוס כובש בדקה העשירית.'],
+['el jugador','השחקן','אֶל חוּגָדוֹר','Es un jugador muy rápido.','הוא שחקן מהיר מאוד.'],
+['el entrenador','המאמן','אֶל אֶנְטְרֶנָדוֹר','El entrenador habla en rueda de prensa.','המאמן מדבר במסיבת העיתונאים.'],
+['el árbitro','השופט','אֶל אַרְבִּיטְרוֹ','El árbitro pita el final.','השופט שורק לסיום.'],
+['el portero','השוער','אֶל פּוֹרְטֶרוֹ','Courtois es un portero gigante.','קורטואה הוא שוער ענק.'],
+['el defensa','המגן / הבלם','אֶל דֶפֶנְסָה','Rüdiger es un defensa duro.','רודיגר הוא מגן קשוח.','"la defensa" (נקבה) = ההגנה כקו; "el defensa" = שחקן ההגנה'],
+['el centrocampista','הקשר','אֶל סֶנְטְרוֹקַמְפִּיסְטָה','Valverde es un centrocampista incansable.','ואלוורדה הוא קשר בלתי נלאה.','בספרד גם: "el medio", "el mediocampista"'],
+['el delantero','החלוץ','אֶל דֶלַנְטֶרוֹ','Necesitamos un delantero centro.','אנחנו צריכים חלוץ מרכזי.'],
+['el extremo','הכנף','אֶל אֶקְסְטְרֶמוֹ','Vini juega de extremo izquierdo.','ויני משחק בכנף שמאל.'],
+['el lateral','המגן הצדדי','אֶל לָטֶרָל','Trent es lateral derecho.','טרנט הוא מגן ימני.'],
+['el central','הבלם','אֶל סֶנְטְרָל','Huijsen juega de central.','האוסן משחק כבלם.'],
+['el balón','הכדור','אֶל בָּלוֹן','El balón no entra.','הכדור לא נכנס.','בעיתונות גם: "el esférico", "la pelota"'],
+['la portería','השער (המסגרת)','לָה פּוֹרְטֶרִיָּה','Tira a portería desde lejos.','בועט לשער מרחוק.','באמריקה הלטינית: "el arco"'],
+['el larguero','המשקוף','אֶל לַרְגֶרוֹ','¡Al larguero!','למשקוף!'],
+['el poste','הקורה','אֶל פּוֹסְטֶה','El balón da en el poste.','הכדור פוגע בקורה.'],
+['el área','הרחבה','אֶל אָרֶאָה','Falta dentro del área: penalti.','עבירה בתוך הרחבה: פנדל.'],
+['el campo','המגרש','אֶל קַמְפּוֹ','El campo está mojado.','המגרש רטוב.','באמריקה הלטינית: "la cancha"'],
+['el césped','הדשא','אֶל סֶסְפֶּד','El césped del Bernabéu es retráctil.','הדשא של הברנבאו נאסף מתחת לקרקע.'],
+['el penalti','הפנדל','אֶל פֶּנַלְטִי','¡Penalti para el Madrid!','פנדל למדריד!'],
+['la falta','העבירה','לָה פַלְטָה','Es falta clarísima.','זו עבירה ברורה לגמרי.'],
+['el fuera de juego','נבדל','אֶל פוּאֶרָה דֶה חוּאֶגוֹ','El gol se anula por fuera de juego.','השער נפסל בגלל נבדל.','בקיצור בשידור: "orsay" (מאנגלית offside)'],
+['la tarjeta amarilla','כרטיס צהוב','לָה טַרְחֶטָה אַמָרִיָּה','Ve la tarjeta amarilla.','רואה כרטיס צהוב.'],
+['la tarjeta roja','כרטיס אדום','לָה טַרְחֶטָה רוֹחָה','Roja directa y expulsión.','אדום ישיר והרחקה.'],
+['el córner','קרן','אֶל קוֹרְנֶר','Saca el córner Arda Güler.','ארדה גולר מבצע את הקרן.'],
+['el saque de banda','חוץ','אֶל סָקֶה דֶה בַּנְדָה','Saque de banda para el Getafe.','חוץ לחטאפה.'],
+['el tiro libre','בעיטה חופשית','אֶל טִירוֹ לִיבְּרֶה','Un tiro libre directo a la escuadra.','בעיטה חופשית ישירה לחיבורים.'],
+['la escuadra','החיבורים','לָה אֶסְקוּאָדְרָה','La mete por la escuadra.','מכניס אותו לחיבורים.'],
+['el pase','המסירה','אֶל פָּסֶה','Un pase al hueco perfecto.','מסירת עומק מושלמת.'],
+['la asistencia','הבישול / האסיסט','לָה אַסִיסְטֶנְסְיָה','Bellingham da la asistencia.','בלינגהאם מבשל.'],
+['el centro','ההגבהה','אֶל סֶנְטְרוֹ','Centro al área y cabezazo.','הגבהה לרחבה ונגיחה.'],
+['el cabezazo','הנגיחה','אֶל קַבֶּסָסוֹ','Gol de cabezazo en el córner.','שער בנגיחה מקרן.'],
+['el regate','הדריבל','אֶל רֶגָטֶה','Un regate y se va solo.','דריבל אחד והוא בורח לבד.'],
+['el disparo / el tiro','הבעיטה','אֶל דִיסְפָּרוֹ','Disparo potente al palo largo.','בעיטה חזקה לקורה הרחוקה.'],
+['la parada','ההצלה (של השוער)','לָה פָּרָדָה','¡Qué parada de Courtois!','איזו הצלה של קורטואה!','הצלה ענקית: "un paradón"'],
+['el contraataque','מתפרצת','אֶל קוֹנְטְרָאָטָקֶה','El Madrid mata a la contra.','מדריד הורגת במתפרצות.'],
+['el marcador','התוצאה (הלוח)','אֶל מַרְקָדוֹר','El marcador: dos a uno.','התוצאה: שתיים-אחת.'],
+['el empate','תיקו','אֶל אֶמְפָּטֶה','Empate a cero en el derbi.','תיקו אפס בדרבי.'],
+['la victoria','הניצחון','לָה וִיקְטוֹרְיָה','Una victoria muy importante.','ניצחון חשוב מאוד.'],
+['la derrota','ההפסד','לָה דֶרוֹטָה','Una derrota dolorosa.','הפסד כואב.'],
+['el descanso','המחצית (ההפסקה)','אֶל דֶסְקַנְסוֹ','Al descanso, uno a cero.','במחצית, אחת-אפס.'],
+['la prórroga','הארכה','לָה פְּרוֹרוֹגָה','El partido se va a la prórroga.','המשחק הולך להארכה.'],
+['la tanda de penaltis','דו-קרב פנדלים','לָה טַנְדָה דֶה פֶּנַלְטִיס','Se decide en la tanda de penaltis.','מוכרע בדו-קרב פנדלים.'],
+['la alineación','ההרכב','לָה אַלִינֶאָסְיוֹן','Ya tenemos la alineación del Madrid.','יש לנו כבר את ההרכב של מדריד.'],
+['el once titular','ההרכב הפותח','אֶל אוֹנְסֶה טִיטוּלָר','Endrick entra en el once titular.','אנדריק נכנס להרכב הפותח.'],
+['el suplente','מחליף / ספסלן','אֶל סוּפְּלֶנְטֶה','Sale de suplente en la segunda parte.','עולה כמחליף במחצית השנייה.'],
+['el cambio','החילוף','אֶל קַמְבְּיוֹ','Primer cambio del Madrid.','החילוף הראשון של מדריד.'],
+['la lesión','הפציעה','לָה לֶסְיוֹן','Baja por lesión muscular.','נעדר בגלל פציעת שריר.'],
+['la baja','היעדרות / שחקן חסר','לָה בָּאחָה','El Madrid tiene tres bajas.','למדריד שלושה חסרים.'],
+['el fichaje','הרכש','אֶל פִיצָ׳אחֶה','Diomande es el fichaje más caro.','דיומנדה הוא הרכש היקר ביותר.'],
+['la cesión','השאלה','לָה סֶסְיוֹן','Endrick volvió de su cesión en Lyon.','אנדריק חזר מההשאלה בליון.'],
+['la cláusula de rescisión','סעיף שחרור','לָה קְלָאוּסוּלָה דֶה רֶסִיסְיוֹן','Tiene una cláusula de mil millones.','יש לו סעיף שחרור של מיליארד.'],
+['la renovación','הארכת חוזה','לָה רֶנוֹבָסְיוֹן','Valverde firma su renovación hasta 2031.','ואלוורדה חותם על הארכה עד 2031.'],
+['el dorsal','מספר החולצה','אֶל דוֹרְסָל','Mbappé lleva el dorsal 10.','אמבפה לובש את מספר 10.'],
+['el capitán','הקפטן','אֶל קַפִּיטָן','El capitán levanta la copa.','הקפטן מניף את הגביע.'],
+['la jornada','המחזור','לָה חוֹרְנָדָה','Jornada 17 de LaLiga.','מחזור 17 בליגה.'],
+['la clasificación','טבלת הליגה','לָה קְלָסִיפִיקָסְיוֹן','El Madrid es líder de la clasificación.','מדריד בראש הטבלה.'],
+['el líder','המוליכה (מקום 1)','אֶל לִידֶר','El Barça sigue líder.','ברסה ממשיכה להוביל.'],
+['el título','התואר','אֶל טִיטוּלוֹ','Ganar el título de Liga.','לזכות באליפות הליגה.'],
+['el descenso','ירידת ליגה','אֶל דֶסְנְסוֹ','Pelean por no bajar al descenso.','נלחמים לא לרדת ליגה.'],
+['el ascenso','עלייה ליגה','אֶל אַסְנְסוֹ','El Dépor celebra el ascenso.','דפור חוגגת עלייה.'],
+['la afición','הקהל / האוהדים','לָה אַפִיסְיוֹן','La afición canta todo el partido.','הקהל שר כל המשחק.'],
+['el hincha','האוהד','אֶל אִינְצָ׳ה','Soy hincha del Madrid.','אני אוהד של מדריד.'],
+['el banquillo','הספסל','אֶל בַּנְקִיּוֹ','Mourinho grita desde el banquillo.','מוריניו צועק מהספסל.'],
+['el vestuario','חדר ההלבשה','אֶל בֶסְטוּאָרְיוֹ','El vestuario está unido.','חדר ההלבשה מאוחד.','משמש גם במובן "הסגל, האווירה בקבוצה"'],
+['el VAR','ה-VAR','אֶל בָּאר','El VAR revisa la jugada.','ה-VAR בודק את המהלך.','בספרד אומרים "בָּאר", לא "וִי-אֵי-אַר"'],
+['la jugada','המהלך','לָה חוּגָדָה','¡Qué jugada de Arda!','איזה מהלך של ארדה!']
+]},
+{id:'expr',es:'Expresiones',tag:'Jerga / סלנג',n:'ביטויים וסלנג',i:'הביטויים שהופכים אתכם מתייר לאוהד: איך מדברים על כדורגל בבר ובשידור.',d:[
+['un golazo','שער מטורף','אוּן גוֹלָסוֹ','¡Golazo de Valverde desde fuera del área!','שער מטורף של ואלוורדה מחוץ לרחבה!'],
+['una goleada','תבוסה / ניצחון מוחץ','אוּנָה גוֹלֶאָדָה','Goleada del Madrid: cinco a cero.','ניצחון מוחץ למדריד: חמש-אפס.'],
+['golear','לנצח בהפרש גדול','גוֹלֶאָר','El Madrid goleó al Málaga.','מדריד ניצחה את מלאגה בהפרש גדול.'],
+['la remontada','קאמבק / מהפך','לָה רֶמוֹנְטָדָה','Otra remontada histórica en el Bernabéu.','עוד קאמבק היסטורי בברנבאו.'],
+['remontar','להפוך תוצאה','רֶמוֹנְטָר','Hay que remontar dos goles.','צריך להפוך פיגור של שני שערים.'],
+['dar la vuelta al partido','להפוך את המשחק','דָר לָה בּוּאֶלְטָה אָל פַּרְטִידוֹ','Le dieron la vuelta al partido en diez minutos.','הפכו את המשחק בעשר דקות.'],
+['el doblete','צמד (שני שערים)','אֶל דוֹבְּלֶטֶה','Doblete de Mbappé.','צמד של אמבפה.','גם: זכייה בשני תארים בעונה'],
+['el triplete','שלושער / טרבל','אֶל טְרִיפְּלֶטֶה','Triplete de Vini en Riazor.','שלושער של ויני בריאסור.','"hat-trick" נפוץ גם; "triplete" = גם שלושה תארים בעונה'],
+['encajar un gol','לספוג שער','אֶנְקָחָר אוּן גוֹל','El Madrid no encaja goles en casa.','מדריד לא סופגת שערים בבית.'],
+['dejar la portería a cero','לשמור על רשת נקייה','דֶחָר לָה פּוֹרְטֶרִיָּה אָה סֶרוֹ','Courtois deja la portería a cero.','קורטואה שומר על רשת נקייה.'],
+['el gol en propia puerta','שער עצמי','אֶל גוֹל אֶן פְּרוֹפְּיָה פּוּאֶרְטָה','Gol en propia puerta del defensa.','שער עצמי של המגן.','גם: "autogol"'],
+['ganar por la mínima','לנצח בהפרש מינימלי','גָנָר פּוֹר לָה מִינִימָה','Ganamos por la mínima, uno a cero.','ניצחנו בהפרש מינימלי, אחת-אפס.'],
+['sumar los tres puntos','לקחת שלוש נקודות','סוּמָר לוֹס טְרֶס פּוּנְטוֹס','Lo importante es sumar los tres puntos.','העיקר לקחת את שלוש הנקודות.'],
+['rascar un punto','לגרד נקודה','רַסְקָר אוּן פּוּנְטוֹ','Rascamos un punto en un campo difícil.','גירדנו נקודה במגרש קשה.'],
+['jugar en casa / a domicilio','לשחק בבית / בחוץ','חוּגָר אֶן קָסָה / אָה דוֹמִיסִילְיוֹ','El Madrid gana a domicilio.','מדריד מנצחת בחוץ.'],
+['dar un baño','לתת שיעור בכדורגל','דָר אוּן בָּנְיוֹ','El Madrid le dio un baño al rival.','מדריד נתנה ליריבה שיעור.'],
+['aparcar el autobús','להחנות אוטובוס (הגנה צפופה)','אַפַּרְקָר אֶל אָאוּטוֹבּוּס','El rival aparcó el autobús.','היריבה החנתה אוטובוס.'],
+['el balón parado','מצב נייח','אֶל בָּלוֹן פָּרָדוֹ','Gol a balón parado.','שער ממצב נייח.'],
+['la vaselina','לוב (כדור מעל השוער)','לָה בָסֶלִינָה','Gol de vaselina por encima del portero.','שער בלוב מעל השוער.'],
+['la chilena','בעיטת מספרת','לָה צִ׳ילֶנָה','Una chilena espectacular.','בעיטת מספרת מרהיבה.'],
+['el taconazo','בעיטת עקב','אֶל טָקוֹנָסוֹ','Asistencia de taconazo.','בישול בעקב.'],
+['el caño','השחלה','אֶל קָנְיוֹ','Le hizo un caño al defensa.','השחיל את המגן.'],
+['la pared','קיר (משחק "אחד-שתיים")','לָה פָּרֶד','Hacen la pared y gol.','עושים קיר ושער.'],
+['el pase al hueco','מסירת עומק','אֶל פָּסֶה אָל אוּאֶקוֹ','Pase al hueco para Vini.','מסירת עומק לויני.'],
+['estar en racha','להיות ברצף / בפורמה','אֶסְטָר אֶן רָצָ׳ה','Mbappé está en racha.','אמבפה בפורמה.'],
+['la pájara','נפילה בכושר / "קריסה"','לָה פָּחָרָה','El equipo tuvo una pájara en la segunda parte.','הקבוצה קרסה במחצית השנייה.'],
+['pitar','לשרוק / לשרוק בוז','פִּיטָר','El árbitro pitó penalti. La afición pitó al rival.','השופט שרק לפנדל. הקהל שרק בוז ליריבה.'],
+['el pique','העקיצה / היריבות','אֶל פִּיקֶה','Hay mucho pique entre los dos equipos.','יש הרבה עקיצות בין שתי הקבוצות.'],
+['el morbo','"מתח מיוחד" סביב משחק','אֶל מוֹרְבּוֹ','El partido tiene mucho morbo.','במשחק הזה יש הרבה עניין ומתח.'],
+['el crack','כוכב-על','אֶל קְרָק','Arda es un crack.','ארדה הוא כוכב.'],
+['el pichichi','מלך השערים','אֶל פִּיצִ׳יצִ׳י','Mbappé recibió el Trofeo Pichichi 2025/26.','אמבפה קיבל את פרס מלך השערים 2025/26.','על שם החלוץ פיצ׳יצ׳י של אתלטיק בילבאו'],
+['el Zamora','פרס השוער הטוב','אֶל סָמוֹרָה','Courtois quiere otro Zamora.','קורטואה רוצה עוד פרס סמורה.','על שם השוער ריקרדו סמורה'],
+['el míster','"המיסטר" — כינוי למאמן','אֶל מִיסְטֶר','El míster confía en nosotros.','המאמן סומך עלינו.'],
+['la cantera','האקדמיה / מחלקת הנוער','לָה קַנְטֶרָה','Un canterano debuta con el primer equipo.','בוגר אקדמיה עולה לראשונה בקבוצה הבוגרת.'],
+['el primer equipo','הקבוצה הבוגרת','אֶל פְּרִימֶר אֶקִיפּוֹ','Thiago sube al primer equipo.','תיאגו עולה לקבוצה הבוגרת.'],
+['el mercado de fichajes','חלון ההעברות','אֶל מֶרְקָדוֹ דֶה פִיצָ׳אחֶס','Se abre el mercado de invierno.','נפתח חלון ההעברות של החורף.'],
+['la Selección / La Roja','נבחרת ספרד','לָה סֶלֶקְסְיוֹן / לָה רוֹחָה','La Roja es campeona del mundo 2026.','ספרד אלופת העולם 2026.']
+]},
+{id:'rm',es:'Madridismo',tag:'Club / מועדון',n:'עולם ריאל מדריד',i:'כינויים, מקומות, אגדות ומושגים של המועדון. מילים שכל מדרידיסטה מכיר.',d:[
+['¡Hala Madrid!','"קדימה מדריד!" — קריאת העידוד','אָלָה מַדְרִיד','¡Hala Madrid y nada más!','קדימה מדריד ותו לא!','"Hala Madrid y nada más" הוא גם שם ההמנון של 2014'],
+['los Blancos','הלבנים','לוֹס בְּלַנְקוֹס','Los Blancos ganan en Riazor.','הלבנים מנצחים בריאסור.'],
+['los Merengues','המרנגים','לוֹס מֶרֶנְגֶס','Noche merengue en el Bernabéu.','לילה מרנגי בברנבאו.','על שם הצבע הלבן של הקצפת'],
+['los Vikingos','הוויקינגים','לוֹס וִיקִינְגוֹס','La prensa inglesa los llama los Vikingos.','העיתונות האנגלית מכנה אותם הוויקינגים.','כינוי מסוף שנות ה-50, כשכבשו את אירופה'],
+['el madridista','אוהד מדריד','אֶל מַדְרִידִיסְטָה','Soy madridista desde niño.','אני מדרידיסטה מילדות.'],
+['el madridismo','קהילת האוהדים / רוח המועדון','אֶל מַדְרִידִיסְמוֹ','Todo el madridismo está con el equipo.','כל המדרידיסמו עם הקבוצה.'],
+['la Casa Blanca','"הבית הלבן" — כינוי למועדון','לָה קָסָה בְּלַנְקָה','Llega a la Casa Blanca.','מגיע לבית הלבן.'],
+['el Bernabéu','אצטדיון סנטיאגו ברנבאו','אֶל בֶּרְנָבֶּאוּ','El Bernabéu cumple 79 años.','הברנבאו חוגג 79 שנים.','נקרא על שם הנשיא האגדי סנטיאגו ברנבאו. נחנך ב-1947'],
+['Valdebebas','מתחם האימונים של המועדון','בָלְדֶבֶּבָס','Último entrenamiento en Valdebebas.','אימון אחרון בוולדבבס.'],
+['la Fábrica','"המפעל" — האקדמיה של ריאל','לָה פָבְּרִיקָה','Un jugador de la Fábrica.','שחקן מהמפעל.'],
+['el Castilla','קבוצת המילואים','אֶל קַסְטִיָּה','Arbeloa entrenaba al Castilla.','ארבלואה אימן את קסטיה.'],
+['la Orejona','"בעלת האוזניים" — גביע הצ׳מפיונס','לָה אוֹרֶחוֹנָה','El Madrid quiere otra Orejona.','מדריד רוצה עוד אוזניים.'],
+['la Décima','הזכייה העשירית באירופה (2014)','לָה דֶסִימָה','La Décima llegó en Lisboa.','העשירית הגיעה בליסבון.'],
+['la Decimoquinta','הזכייה ה-15 בצ׳מפיונס (2024)','לָה דֶסִימוֹקִינְטָה','La Decimoquinta se ganó en Wembley.','ה-15 הושגה בוומבלי.'],
+['el minuto 93','הדקה ה-93: השוויון של ראמוס בגמר 2014','אֶל מִינוּטוֹ נוֹבֶנְטָה אִי טְרֶס','Nunca olvidaremos el minuto 93.','לעולם לא נשכח את הדקה ה-93.'],
+['el espíritu de Juanito','רוח חואניטו — לא מוותרים עד הסוף','אֶל אֶסְפִּירִיטוּ דֶה חוּאָנִיטוֹ','Vuelve el espíritu de Juanito.','רוח חואניטו חוזרת.'],
+['las noches mágicas','הלילות הקסומים (בצ׳מפיונס)','לָאס נוֹצֶ׳ס מָחִיקָס','Otra noche mágica en el Bernabéu.','עוד לילה קסום בברנבאו.'],
+['el ADN del Madrid','ה-DNA של מדריד','אֶל אָה-דֶה-אֶנֶה דֶל מַדְרִיד','Ganar está en el ADN del Madrid.','לנצח זה ב-DNA של מדריד.'],
+['así gana el Madrid','ככה מדריד מנצחת','אָסִי גָנָה אֶל מַדְרִיד','Sufriendo, así gana el Madrid.','בסבל — ככה מדריד מנצחת.'],
+['los Galácticos','"הגלקטיקוס" — עידן הכוכבים (2000–2006)','לוֹס גָלַקְטִיקוֹס','La era de los Galácticos: Zidane, Figo, Ronaldo, Beckham.','עידן הגלקטיקוס: זידאן, פיגו, רונאלדו, בקהאם.'],
+['la Quinta del Buitre','"החמישייה של הנשר" (שנות ה-80)','לָה קִינְטָה דֶל בּוּאִיטְרֶה','Butragueño lideró la Quinta del Buitre.','בוטראגניו הוביל את החמישייה של הנשר.'],
+['la Cibeles','מזרקת סיבלס — שם חוגגים תארים','לָה סִיבֶּלֶס','La fiesta será en la Cibeles.','החגיגה תהיה בסיבלס.'],
+['el palco','תא הכבוד / היציע של ההנהלה','אֶל פַּלְקוֹ','Florentino Pérez, en el palco.','פלורנטינו פרס, בתא הכבוד.'],
+['Florentino Pérez','נשיא המועדון','פְלוֹרֶנְטִינוֹ פֶּרֶס','El presidente Florentino Pérez.','הנשיא פלורנטינו פרס.'],
+['el socio','חבר מועדון (בעלים)','אֶל סוֹסְיוֹ','Los socios son los dueños del club.','חברי המועדון הם הבעלים שלו.'],
+['la peña','מועדון אוהדים','לָה פֶּנְיָה','Una peña madridista en Tel Aviv.','מועדון אוהדי מדריד בתל אביב.'],
+['el palmarés','רשימת התארים','אֶל פַּלְמָרֶס','15 Copas de Europa y 36 Ligas en el palmarés.','15 גביעי אירופה ו-36 אליפויות ברשימת התארים.'],
+['el comunicado oficial','הודעה רשמית','אֶל קוֹמוּנִיקָדוֹ אוֹפִיסְיָאל','El club publica un comunicado oficial.','המועדון מפרסם הודעה רשמית.'],
+['la camiseta blanca','החולצה הלבנה','לָה קָמִיסֶטָה בְּלַנְקָה','Es un orgullo vestir la camiseta blanca.','זה כבוד ללבוש את החולצה הלבנה.']
+]},
+{id:'squad',es:'Plantilla',tag:'Primer equipo / סגל',n:'הסגל 2026/27',i:'הסגל לפי מספרי החולצות הרשמיים של העונה (realmadrid.com). המאמן: ז׳וזה מוריניו.',d:[
+['José Mourinho','המאמן הראשי','חוֹסֶה מוֹרִינְיוֹ','Mourinho vuelve al Madrid trece años después.','מוריניו חוזר למדריד אחרי 13 שנה.','קונה 2010–2013, חזר ביוני 2026. בספרדית קוראים לו "Mou"'],
+['1 · Courtois','שוער','קוּרְטוּאָה','Courtois para todo.','קורטואה עוצר הכול.','portero'],
+['13 · Lunin','שוער','לוּנִין','Lunin, el portero suplente.','לונין, השוער המחליף.','portero'],
+['2 · Asencio','מגן / בלם','אָסֶנְסְיוֹ','Asencio sale de la cantera.','אסנסיו בוגר האקדמיה.','defensa'],
+['3 · E. Militão','בלם','מִילִיטָאוֹ','Militão vuelve tras la lesión.','מיליטאו חוזר מפציעה.','defensa central'],
+['4 · Huijsen','בלם','אוֹיְסֶן','Huijsen saca el balón jugado.','האוסן מוציא כדור משחק מאחור.','defensa central'],
+['12 · Trent','מגן ימני','טְרֶנְט','Trent pone un centro perfecto.','טרנט מגביה הגבהה מושלמת.','lateral derecho'],
+['16 · Konaté','בלם','קוֹנָטֶה','Konaté llega desde el Liverpool.','קונאטה מגיע מליברפול.','defensa central — רכש'],
+['17 · Cucurella','מגן שמאלי','קוּקוּרֶיָּה','Cucurella, campeón del mundo con España.','קוקוריה, אלוף עולם עם ספרד.','lateral izquierdo — רכש'],
+['18 · Á. Carreras','מגן שמאלי','אַלְבָרוֹ קָרֶרָס','Carreras sube por la banda.','קארראס עולה באגף.','lateral izquierdo'],
+['22 · Rüdiger','בלם','רוּדִיגֶר','Rüdiger no da un balón por perdido.','רודיגר לא מוותר על אף כדור.','defensa central'],
+['23 · F. Mendy','מגן שמאלי','מֶנְדִי','Mendy defiende muy bien.','מנדי מגן טוב מאוד.','lateral izquierdo'],
+['24 · Dumfries','מגן ימני','דַמְפְרִיס','Dumfries llega desde el Inter.','דמפריס מגיע מאינטר.','lateral derecho — רכש'],
+['5 · Bellingham','קשר','בֶּלִינְגְהָאם','Bellingham llega desde segunda línea.','בלינגהאם מגיע מהקו השני.','centrocampista'],
+['6 · Camavinga','קשר','קָמָבִינְגָה','Camavinga roba y conduce.','קמאבינגה חוטף ומוביל.','centrocampista'],
+['8 · Valverde','קשר','בָלְבֶרְדֶה','Fede Valverde renueva hasta 2031.','פדה ואלוורדה מאריך עד 2031.','centrocampista — כינוי: "el Halcón" (הבז)'],
+['14 · Tchouameni','קשר אחורי','צ׳וּאָמֶנִי','Tchouameni es el ancla del equipo.','צ׳ואמני הוא העוגן של הקבוצה.','pivote / mediocentro'],
+['15 · Arda Güler','קשר התקפי','אַרְדָה גוּלֶר','Arda Güler renueva hasta 2032.','ארדה גולר מאריך עד 2032.','mediapunta'],
+['20 · Bernardo','קשר','בֶּרְנַרְדוֹ','Bernardo Silva llega desde el City.','ברנרדו סילבה מגיע מסיטי.','centrocampista — רכש'],
+['27 · Thiago','קשר (בוגר אקדמיה)','טִיָאגוֹ','Thiago Pitarch, ficha del primer equipo.','תיאגו פיטארץ׳, רשום בקבוצה הבוגרת.','canterano'],
+['7 · Vini Jr.','כנף שמאל','בִינִי','Vini encara y desborda.','ויני תוקף ועוקף.','extremo izquierdo'],
+['9 · Endrick','חלוץ','אֶנְדְרִיק','Endrick recupera el 9.','אנדריק מקבל בחזרה את ה-9.','delantero centro'],
+['10 · Mbappé','חלוץ','אֶמְבָּפֶּה','Mbappé, Pichichi 2025/26.','אמבפה, מלך השערים 2025/26.','delantero'],
+['11 · Rodrygo','כנף','רוֹדְרִיגוֹ','Rodrygo aparece en las noches grandes.','רודריגו מופיע בלילות הגדולים.','extremo'],
+['19 · C. Espí','חלוץ','קַרְלוֹס אֶסְפִּי','Carlos Espí, nuevo fichaje.','קרלוס אספי, רכש חדש.','delantero — רכש'],
+['21 · Brahim','כנף / קשר התקפי','בְּרָאִים','Brahim, finalista a mejor jugador de África.','בראהים, פיינליסט לשחקן הטוב באפריקה.','mediapunta'],
+['25 · Yan Diomande','כנף','יָאן דְיוֹמַנְדֶה','Diomande, el fichaje más caro de la historia del club.','דיומנדה, הרכש היקר בתולדות המועדון.','extremo — רכש']
+]},
+{id:'teams',es:'LaLiga',tag:'Equipos / קבוצות',n:'קבוצות ומגרשים',i:'20 הקבוצות של לה ליגה 2026/27: כינוי, עיר ואצטדיון. ככה מזהים אותן בשידור.',d:[
+['FC Barcelona','ברצלונה · "culés", "azulgranas", "el Barça"','בַּרְסָה · קוּלֶס','Spotify Camp Nou','ספוטיפיי קאמפ נואו','היריבה הגדולה'],
+['Atlético de Madrid','אתלטיקו · "colchoneros", "rojiblancos", "el Atleti"','קוֹלְצ׳וֹנֶרוֹס','Riyadh Air Metropolitano','המטרופוליטנו','השכנה מהעיר'],
+['Athletic Club','אתלטיק בילבאו · "los Leones"','לוֹס לֶאוֹנֶס','San Mamés','סן מאמס, בילבאו','משחקים רק עם שחקנים באסקים'],
+['Real Sociedad','ריאל סוסיאדד · "la Real", "txuri-urdin"','לָה רֶאָל','Reale Arena (Anoeta)','סן סבסטיאן'],
+['Sevilla FC','סביליה · "sevillistas", "nervionenses"','סֶבִיּוֹס','Ramón Sánchez-Pizjuán','רמון סאנצ׳ס פיסחואן'],
+['Real Betis','בטיס · "béticos", "verdiblancos"','בֶּטִיקוֹס','Benito Villamarín','סביליה','האצטדיון עבר שיפוץ גדול; בתקופת העבודות שיחקו בלה קרטוחה'],
+['Valencia CF','ולנסיה · "ché", "valencianistas", "los murciélagos"','צ׳ֶה','Mestalla','מסטאיה'],
+['Villarreal CF','ויאריאל · "el Submarino Amarillo"','סוּבְּמָרִינוֹ אַמָרִיּוֹ','Estadio de la Cerámica','אצטדיון הקרמיקה'],
+['RC Celta','סלטה ויגו · "celestes", "celtiñas"','סֶלֶסְטֶס','Abanca-Balaídos','ויגו'],
+['RC Deportivo','דפורטיבו לה קורוניה · "el Dépor", "blanquiazules"','אֶל דֶפּוֹר','Abanca-Riazor','ריאסור','עלתה העונה. משחקת נגד מדריד ב-20.12'],
+['Racing de Santander','ראסינג סנטנדר · "racinguistas"','רָסִינְג','El Sardinero','אל סרדינרו','עלתה העונה'],
+['Málaga CF','מלאגה · "boquerones"','בּוֹקֶרוֹנֶס','La Rosaleda','לה רוסלדה','עלתה העונה'],
+['RCD Espanyol','אספניול · "pericos", "periquitos"','פֶּרִיקוֹס','RCDE Stadium','ברצלונה (קורנייה)'],
+['Rayo Vallecano','ראיו ויאקאנו · "franjirrojos"','פְרַנְחִירוֹחוֹס','Estadio de Vallecas','שכונת ויאקאס, מדריד'],
+['Getafe CF','חטאפה · "azulones"','אָסוּלוֹנֶס','Coliseum','חטאפה, דרום מדריד'],
+['CA Osasuna','אוסאסונה · "rojillos"','רוֹחִיּוֹס','El Sadar','פמפלונה'],
+['Deportivo Alavés','אלאבס · "babazorros", "albiazules"','בָּבָּסוֹרוֹס','Mendizorroza','ויטוריה'],
+['Levante UD','לבאנטה · "granotas"','גְרָנוֹטָס','Ciutat de València','ולנסיה'],
+['Elche CF','אלצ׳ה · "franjiverdes", "ilicitanos"','פְרַנְחִיבֶרְדֶס','Martínez Valero','אלצ׳ה'],
+['Real Madrid','ריאל מדריד · "blancos", "merengues", "vikingos"','לוֹס בְּלַנְקוֹס','Estadio Bernabéu','מדריד, שדרות קסטיאנה']
+]},
+{id:'coach',es:'Entrenadores',tag:'Banquillo / מאמנים',n:'מאמנים',i:'המאמנים שעיצבו את ריאל, והיריבים מהספסל ממול. ומילון קטן של עבודת המאמן.',d:[
+['José Mourinho','"Mou" — המאמן הנוכחי','חוֹסֶה מוֹרִינְיוֹ','Ganó la "Liga de los récords" con 100 puntos en 2012.','זכה ב"ליגת השיאים" עם 100 נקודות ב-2012.','2010–2013 ומיוני 2026. בדצמבר 2026 הגיע ל-100 ניצחונות ליגה עם המועדון'],
+['Carlo Ancelotti','"Carletto" — מלך אירופה','קַרְלוֹ אַנְצֶ׳לוֹטִי','Ganó la Décima, la Decimocuarta y la Decimoquinta.','זכה בעשירית, ב-14 וב-15.','2013–2015 ו-2021–2025'],
+['Zinedine Zidane','"Zizou"','סִינֶדִין סִידָאן','Tres Champions seguidas como entrenador.','שלוש צ׳מפיונס ברצף כמאמן.','2016–2018 ו-2019–2021'],
+['Xabi Alonso','מאמן 2025–ינואר 2026','צ׳אבִי אָלוֹנְסוֹ','Dejó el club tras la Supercopa de 2026.','עזב אחרי הסופרקופה של 2026.'],
+['Álvaro Arbeloa','מאמן ינואר–יוני 2026','אַלְבָרוֹ אַרְבֶּלוֹאָה','Subió del Castilla al primer equipo.','עלה מקסטיה לקבוצה הבוגרת.'],
+['Vicente del Bosque','זכה בשתי צ׳מפיונס (2000, 2002)','בִיסֶנְטֶה דֶל בּוֹסְקֶה','Después, campeón del mundo con España en 2010.','אחר כך אלוף עולם עם ספרד ב-2010.'],
+['Miguel Muñoz','המאמן המעוטר בתולדות המועדון','מִיגֶל מוּנְיוֹס','Ganó dos Copas de Europa y nueve Ligas.','זכה בשני גביעי אירופה ותשע אליפויות.','1960–1974'],
+['Fabio Capello','שתי קדנציות, שתי אליפויות','פָבְּיוֹ קַפֶּלוֹ','Ganó la Liga en 1997 y en 2007.','זכה באליפות ב-1997 וב-2007.'],
+['Jupp Heynckes','זכה ב"שביעית" (1998)','יוּפּ הָיינְקֶס','La Séptima llegó en Ámsterdam.','השביעית הגיעה באמסטרדם.'],
+['Hansi Flick','מאמן ברצלונה','הַנְסִי פְלִיק','Flick busca su tercera Liga seguida.','פליק מחפש אליפות שלישית ברצף.','היריב של מוריניו העונה'],
+['Diego "Cholo" Simeone','מאמן אטלטיקו מאז 2011','דְיֶגוֹ סִימֶאוֹנֶה','Su lema: "partido a partido".','המוטו שלו: "משחק אחר משחק".'],
+['Pep Guardiola','היריב הגדול של מוריניו בברסה (2010–2012)','פֶּפּ גְוָרְדִיוֹלָה','Los Clásicos Mourinho–Guardiola fueron una guerra.','הקלאסיקוס מוריניו–גוארדיולה היו מלחמה.'],
+['Manuel Pellegrini','מאמן בטיס, אימן את ריאל 2009–2010','מָנוּאֶל פֶּיֶגְרִינִי','"El Ingeniero" entrena al Betis.','"המהנדס" מאמן את בטיס.'],
+['Luis de la Fuente','מאמן נבחרת ספרד','לוּאִיס דֶה לָה פוּאֶנְטֶה','El seleccionador campeón del mundo 2026.','מאמן הנבחרת, אלוף העולם 2026.'],
+['el técnico','המאמן (מילה נרדפת)','אֶל טֶקְנִיקוֹ','El técnico portugués.','המאמן הפורטוגלי.'],
+['el cuerpo técnico','הצוות המקצועי','אֶל קוּאֶרְפּוֹ טֶקְנִיקוֹ','Todo el cuerpo técnico celebra.','כל הצוות המקצועי חוגג.'],
+['la pizarra','הלוח (טקטיקה)','לָה פִּיסָרָה','Un gol de pizarra.','שער "מהלוח" — מהלך מתוכנן.'],
+['las rotaciones','רוטציה','לָאס רוֹטָסְיוֹנֶס','Habrá rotaciones en la Copa.','תהיה רוטציה בגביע.'],
+['el sistema','שיטת המשחק','אֶל סִיסְטֶמָה','Juega con un 4-3-3.','משחק ב-4-3-3.','קוראים: "cuatro, tres, tres"'],
+['la destitución','הפיטורים','לָה דֶסְטִיטוּסְיוֹן','La destitución del entrenador.','פיטורי המאמן.','גם: "cesar al entrenador"'],
+['el seleccionador','מאמן הנבחרת','אֶל סֶלֶקְסְיוֹנָדוֹר','El seleccionador da la lista.','מאמן הנבחרת מפרסם את הסגל.']
+]},
+{id:'rival',es:'Rivalidades',tag:'Duelos / יריבויות',n:'יריבויות',i:'המשחקים שעוצרים את ספרד, והמילים שמלוות אותם.',d:[
+['El Clásico','ריאל מדריד נגד ברצלונה','אֶל קְלָסִיקוֹ','El Clásico paraliza el mundo.','הקלאסיקו משתק את העולם.','יריבות ספורטיבית, תרבותית ופוליטית: מדריד מול קטלוניה'],
+['el Derbi madrileño','ריאל מדריד נגד אתלטיקו','אֶל דֶרְבִּי מַדְרִילֶנְיוֹ','Derbi en el Metropolitano.','דרבי במטרופוליטנו.','שני גמרי צ׳מפיונס ביניהן: 2014 ו-2016'],
+['el clásico europeo','ריאל נגד באיירן מינכן','אֶל קְלָסִיקוֹ אֶאוּרוֹפֶּאוֹ','El Bayern, la "bestia negra" del Madrid.','באיירן, "החיה השחורה" של מדריד.','"bestia negra" = יריב שתמיד קשה מולו'],
+['la bestia negra','"החיה השחורה" — יריבה מסיוטים','לָה בֶּסְטְיָה נֶגְרָה','Ese equipo es nuestra bestia negra.','הקבוצה הזו היא הסיוט שלנו.'],
+['el Centenariazo','הגמר של 2002: דפור ניצחה ביום ה-100 למועדון','אֶל סֶנְטֶנָרְיָאסוֹ','El Dépor ganó la Copa en el Bernabéu.','דפור זכתה בגביע בברנבאו.','מעניין במיוחד לקראת המשחק בריאסור ב-20.12'],
+['el viejo clásico','ריאל נגד אתלטיק בילבאו','אֶל בְּיֶחוֹ קְלָסִיקוֹ','Real Madrid y Athletic, el viejo clásico.','ריאל ואתלטיק, הקלאסיקו הישן.'],
+['el derbi del sur','ריאל נגד חטאפה','אֶל דֶרְבִּי דֶל סוּר','Partido incómodo en el Coliseum.','משחק לא נוח בקוליסאום.'],
+['Liverpool','יריבה בגמרים: 1981, 2018, 2022','לִיבֶרְפּוּל','Tres finales contra el Liverpool.','שלושה גמרים נגד ליברפול.'],
+['Manchester City','יריבות הצ׳מפיונס של שנות ה-2020','מַנְצֶ׳סְטֶר סִיטִי','Eliminatorias épicas contra el City.','שלבי נוק-אאוט אפיים נגד סיטי.'],
+['el rival directo','היריבה הישירה (על התואר)','אֶל רִיבָל דִירֶקְטוֹ','Ganar al rival directo vale seis puntos.','ניצחון על היריבה הישירה שווה שש נקודות.'],
+['la eliminatoria','שלב נוק-אאוט (בית וחוץ)','לָה אֶלִימִינָטוֹרְיָה','La eliminatoria se decide en la vuelta.','השלב מוכרע במשחק הגומלין.'],
+['la ida / la vuelta','משחק ראשון / גומלין','לָה אִידָה / לָה בּוּאֶלְטָה','Ganamos la ida dos a cero.','ניצחנו במשחק הראשון שתיים-אפס.'],
+['el duelo','הדו-קרב','אֶל דוּאֶלוֹ','Duelo de titanes en el Bernabéu.','דו-קרב טיטאנים בברנבאו.'],
+['la final','הגמר','לָה פִינָל','La final de la Copa del Rey.','גמר גביע המלך.'],
+['la Supercopa de España','הסופרקופה הספרדית','לָה סוּפֶּרְקוֹפָּה','Semifinal contra la Real Sociedad en Estambul.','חצי גמר נגד ריאל סוסיאדד באיסטנבול.','3.2.2027'],
+['la Copa del Rey','גביע המלך','לָה קוֹפָּה דֶל רֵי','El Madrid juega en Ávila en la Copa.','מדריד משחקת באווילה בגביע.']
+]},
+{id:'press',es:'Rueda de prensa',tag:'Entrevistas / ראיונות',n:'ספרדית של ראיונות',i:'המשפטים שחוזרים בכל מסיבת עיתונאים ובכל ראיון אחרי משחק. שימו לב: בספרד מדברים בעבר "hemos ganado" ("ניצחנו").',d:[
+['Estamos muy contentos con el resultado.','אנחנו מאוד מרוצים מהתוצאה.','אֶסְטָמוֹס מוּי קוֹנְטֶנְטוֹס קוֹן אֶל רֶסוּלְטָדוֹ'],
+['Hemos competido muy bien.','התחרינו טוב מאוד.','אֶמוֹס קוֹמְפֶּטִידוֹ מוּי בְּיֶן','','','"competir" — מילת המפתח של מדריד: לא רק לשחק, להילחם'],
+['Hay que seguir trabajando.','צריך להמשיך לעבוד.','אַי קֶה סֶגִיר טְרָבָּחַנְדוֹ'],
+['Partido a partido.','משחק אחר משחק.','פַּרְטִידוֹ אָה פַּרְטִידוֹ','','','המוטו של סימאונה, היום כל ספרד משתמשת בו'],
+['Queda mucha Liga.','נשארה עוד הרבה ליגה.','קֶדָה מוּצָ׳ה לִיגָה'],
+['El fútbol es así.','ככה זה בכדורגל.','אֶל פוּטְבּוֹל אֶס אָסִי'],
+['No hemos estado finos.','לא היינו חדים.','נוֹ אֶמוֹס אֶסְטָדוֹ פִינוֹס'],
+['Me quedo con lo positivo.','אני לוקח את החיובי.','מֶה קֶדוֹ קוֹן לוֹ פּוֹסִיטִיבוֹ'],
+['Hay que pasar página.','צריך להפוך דף.','אַי קֶה פָּסָר פָּחִינָה'],
+['No voy a hablar del árbitro.','לא אדבר על השופט.','נוֹ בוֹי אָה אַבְלָר דֶל אַרְבִּיטְרוֹ'],
+['Respeto mucho al rival.','אני מאוד מכבד את היריבה.','רֶסְפֶּטוֹ מוּצָ׳ה אָל רִיבָל'],
+['Estos partidos nunca son fáciles.','משחקים כאלה אף פעם לא קלים.','אֶסְטוֹס פַּרְטִידוֹס נוּנְקָה סוֹן פָסִילֶס'],
+['Confío mucho en mis jugadores.','אני סומך מאוד על השחקנים שלי.','קוֹנְפִיאוֹ מוּצ׳וֹ אֶן מִיס חוּגָדוֹרֶס','','','מוריניו, כותרת באתר הרשמי של ריאל, דצמבר 2026'],
+['El vestuario está unido.','חדר ההלבשה מאוחד.','אֶל בֶסְטוּאָרְיוֹ אֶסְטָה אוּנִידוֹ'],
+['La afición ha sido clave.','הקהל היה המפתח.','לָה אַפִיסְיוֹן אָה סִידוֹ קְלָבֶה'],
+['Es un orgullo vestir esta camiseta.','זה כבוד ללבוש את החולצה הזו.','אֶס אוּן אוֹרְגוּיוֹ בֶסְטִיר אֶסְטָה קָמִיסֶטָה'],
+['Estoy muy feliz en el club.','אני מאוד מאושר במועדון.','אֶסְטוֹי מוּי פֶלִיס אֶן אֶל קְלוּבּ'],
+['No es momento de excusas.','זה לא הזמן לתירוצים.','נוֹ אֶס מוֹמֶנְטוֹ דֶה אֶקְסְקוּסָס'],
+['Hay que dar la cara.','צריך לקחת אחריות (להראות פנים).','אַי קֶה דָר לָה קָרָה'],
+['Vamos a pelear hasta el final.','נילחם עד הסוף.','בָמוֹס אָה פֶּלֶאָר אַסְטָה אֶל פִינָל'],
+['El Madrid nunca se rinde.','מדריד אף פעם לא נכנעת.','אֶל מַדְרִיד נוּנְקָה סֶה רִינְדֶה'],
+['Tenemos que mejorar.','אנחנו צריכים להשתפר.','טֶנֶמוֹס קֶה מֶחוֹרָר'],
+['Ha sido un partido muy trabajado.','זה היה משחק שדרש הרבה עבודה.','אָה סִידוֹ אוּן פַּרְטִידוֹ מוּי טְרָבָּחָדוֹ'],
+['No se puede regalar nada.','אי אפשר לתת מתנות (לטעות).','נוֹ סֶה פּוּאֶדֶה רֶגָלָר נָדָה'],
+['La plantilla está comprometida.','הסגל מחויב.','לָה פְּלַנְטִיָּה אֶסְטָה קוֹמְפְּרוֹמֶטִידָה'],
+['¿Qué valoración hace del partido?','איך אתה מסכם את המשחק? (שאלת עיתונאי)','קֶה בָלוֹרָסְיוֹן אָסֶה דֶל פַּרְטִידוֹ','','','עיתונאים פונים למאמן ב-"usted" (פנייה מנומסת)'],
+['¿Cómo está el vestuario?','מה מצב חדר ההלבשה?','קוֹמוֹ אֶסְטָה אֶל בֶסְטוּאָרְיוֹ'],
+['¿Habrá rotaciones?','תהיה רוטציה?','אָבְּרָה רוֹטָסְיוֹנֶס'],
+['¿Le preocupa la lesión de Huijsen?','הפציעה של האוסן מדאיגה אותך?','לֶה פְּרֶאוֹקוּפָּה לָה לֶסְיוֹן דֶה אוֹיְסֶן'],
+['A ver, mira…','תראה, ובכן… (מילת פתיחה נפוצה)','אָה בֶר, מִירָה','','','מילות מילוי ששחקנים אומרים כל הזמן: "bueno", "a ver", "la verdad es que"'],
+['La verdad es que…','האמת היא ש…','לָה בֶרְדָד אֶס קֶה'],
+['Sin duda.','בלי ספק.','סִין דוּדָה']
+]},
+{id:'cal',es:'Calendario',tag:'Partidos / משחקים',n:'לוח המשחקים',i:'המשחקים הקרובים מהאתר הרשמי (שעון ספרד; בישראל שעה אחת יותר). תרגול קריאת לוח בספרדית.',d:[
+['Real Ávila – Real Madrid','גביע המלך, שלב 32 האחרונות · הערב 17.12, 21:00 (22:00 בישראל) · Estadio Municipal Adolfo Suárez','','Copa del Rey · dieciseisavos de final','"dieciseisavos" = שלב 32 האחרונות; "octavos" = שמינית; "cuartos" = רבע'],
+['Deportivo – Real Madrid','לה ליגה, מחזור 17 · 20.12, 21:00 · ריאסור','','LaLiga · Jornada 17 · Riazor'],
+['Real Madrid – Getafe','לה ליגה, מחזור 18 · 3.1, 16:15 · ברנבאו','','LaLiga · Jornada 18'],
+['Real Madrid – Levante','לה ליגה, מחזור 19 · שבת 9.1, 21:00','','LaLiga · Jornada 19','המשחק הוקדם לשבת: "se adelanta al sábado"'],
+['Málaga – Real Madrid','לה ליגה, מחזור 20 · 17.1','','Fecha y hora por confirmar','"por confirmar" = טרם נקבע'],
+['Real Madrid – LASK','ליגת האלופות, מחזור 7 · 19.1, 21:00','','Champions League · fase liga · jornada 7'],
+['Shakhtar – Real Madrid','ליגת האלופות, מחזור 8 · 27.1, 21:00 · סטמפורד ברידג׳','','Champions League · jornada 8','שחטאר משחקת את משחקי הבית שלה מחוץ לאוקראינה'],
+['Real Sociedad – Real Madrid','סופרקופה, חצי גמר · 3.2, 20:00 · איסטנבול','','Supercopa de España · semifinal']
+]}
+];
+// normalize to objects
+const A=[];C.forEach(c=>{c.items=c.d.map((r,k)=>{const o={id:c.id+k,c:c.id,es:r[0],he:r[1],p:r[2]||'',ex:r[3]||'',exh:r[4]||'',note:r[5]||''};A.push(o);return o})});
+const $=s=>document.getElementById(s),E=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem('rmEs.known')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rmEs.known',JSON.stringify([...known]))}catch(e){};prog()};
+const prog=()=>{const n=A.filter(o=>known.has(o.id)).length,p=Math.round(n/A.length*100);$('pct').textContent=p+'%';$('arc').style.width=p+'%'};
+// speech
+let slow=false,voice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='es-ES')||v.find(x=>/^es/.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const speak=(t,cb)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/^\d+ · /,'').replace(/[–·]/g,','));u.lang='es-ES';if(voice)u.voice=voice;u.rate=slow?.7:.95;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}catch(e){cb&&cb()}};
+// hero: word of the day
+const pool=A.filter(o=>['base','expr','rm'].includes(o.c)),d=new Date(),hw=pool[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%pool.length];
+$('hw').textContent=hw.es;$('ht').textContent=hw.he;$('hp').textContent=hw.p;$('hsay').onclick=()=>speak(hw.es);
+// tabs
+let st={tab:'learn',cat:'base',fcat:'all',qcat:'all'};
+const showTab=t=>{st.tab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));['learn','cards','quiz'].forEach(v=>$('v-'+v).hidden=v!==t);if(t==='quiz'&&!qz)newQuiz();if(t==='cards')drawCard()};
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.v));
+// learn
+const chipsHTML=C.map(c=>`<button data-c="${c.id}" aria-pressed="false">${E(c.n)}</button>`).join('');
+$('chips').innerHTML=chipsHTML;
+const itemHTML=o=>`<div class="item"><div><div class="w es" lang="es">${E(o.es)}</div>${o.p?`<div class="p">${E(o.p)}</div>`:''}<div class="t">${E(o.he)}</div></div><div class="btns"><button class="say" data-s="${o.id}" aria-label="השמע"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>${o.c!=='cal'?`<button class="star" data-k="${o.id}" aria-pressed="${known.has(o.id)}" aria-label="סמן כנלמד"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`:''}</div>${o.ex?`<div class="ex"><span class="es" lang="es">${E(o.ex)}</span>${E(o.exh)}</div>`:''}${o.note?(o.c==='squad'&&o.note.length<30?`<div class="note"><span class="pl">${E(o.note)}</span></div>`:`<div class="note">${E(o.note)}</div>`):''}</div>`;
+const byId=Object.fromEntries(A.map(o=>[o.id,o]));
+const drawList=()=>{const q=$('q').value.trim().toLowerCase();document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.c===st.cat));
+ let items,intro;if(q){const nq=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');items=A.filter(o=>nq(o.es+' '+o.he+' '+o.ex+' '+o.exh+' '+o.note).includes(nq(q)));intro=`${items.length} תוצאות עבור "${q}"`}
+ else{const c=C.find(x=>x.id===st.cat);items=c.items;const k=items.filter(o=>known.has(o.id)).length;intro=c.i+(c.id!=='cal'?` · למדתי ${k} מתוך ${items.length}`:'')}
+ $('intro').textContent=intro;$('ctitle').textContent=q?'Buscar':(C.find(x=>x.id===st.cat).es);$('ccount').textContent=q?items.length+' / '+A.length:(C.find(x=>x.id===st.cat).tag);$('list').innerHTML=items.map(itemHTML).join('')};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;$('q').value='';drawList();snap()};
+$('q').oninput=drawList;
+$('list').onclick=e=>{const s=e.target.closest('[data-s]'),k=e.target.closest('[data-k]');if(s){const o=byId[s.dataset.s];speak(o.ex&&!/^[A-Z]/.test(o.es)?o.es+'. '+o.ex:o.es)}if(k){const id=k.dataset.k;known.has(id)?known.delete(id):known.add(id);k.setAttribute('aria-pressed',known.has(id));save();drawList()}};
+// cards
+const studyCats=C.filter(c=>c.id!=='cal');
+const opts=`<option value="all">כל הנושאים</option>`+studyCats.map(c=>`<option value="${c.id}">${E(c.n)}</option>`).join('');
+$('fcat').innerHTML=opts;$('qcat').innerHTML=opts;
+let deck=[],di=0,shown=false,only=false;
+const build=()=>{deck=A.filter(o=>o.c!=='cal'&&(st.fcat==='all'||o.c===st.fcat)&&(!only||!known.has(o.id)));for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}di=0;shown=false};
+const drawCard=()=>{if(!deck.length)build();const f=$('flash');if(!deck.length){f.innerHTML='<div class="w">¡Enhorabuena!</div><div class="p">למדת את כל המילים בנושא הזה</div>';return}const o=deck[di%deck.length];
+ f.innerHTML=`<span class="cnt pl">${di%deck.length+1} / ${deck.length}</span><div class="w es" lang="es">${E(o.es)}</div>${o.p?`<div class="p">${E(o.p)}</div>`:''}${shown?`<div class="back"><div class="t">${E(o.he)}</div>${o.ex?`<span class="es" lang="es">${E(o.ex)}</span><span class="he">${E(o.exh)}</span>`:''}</div>`:'<span class="hint">הקישו כדי לראות תרגום</span>'}`};
+$('flash').onclick=()=>{shown=!shown;drawCard()};
+const next=()=>{di++;shown=false;if(di>=deck.length)build();drawCard()};
+$('fno').onclick=next;$('fyes').onclick=()=>{const o=deck[di%deck.length];if(o){known.add(o.id);save()}next()};
+$('fsay').onclick=()=>{const o=deck[di%deck.length];o&&speak(o.es)};
+$('fcat').onchange=e=>{st.fcat=e.target.value;build();drawCard();snap()};
+$('fonly').onclick=e=>{only=!only;e.currentTarget.setAttribute('aria-pressed',only);build();drawCard()};
+$('slow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow)};
+let looping=false,lt=null;
+const loopStep=()=>{if(!looping)return;const o=deck[di%deck.length];if(!o)return;shown=true;drawCard();speak(o.es,()=>{lt=setTimeout(()=>{if(!looping)return;const go=()=>{lt=setTimeout(()=>{if(!looping)return;di++;if(di>=deck.length)build();loopStep()},2200)};o.ex?speak(o.ex,go):go()},1200)})};
+$('loop').onclick=e=>{looping=!looping;e.currentTarget.setAttribute('aria-pressed',looping);e.currentTarget.textContent=looping?'עצור האזנה':'הפעל האזנה';if(looping){if(!deck.length)build();loopStep()}else{clearTimeout(lt);try{speechSynthesis.cancel()}catch(x){}}};
+// quiz
+let qz=null,rev=false;
+const newQuiz=()=>{const src=A.filter(o=>o.c!=='cal'&&(st.qcat==='all'||o.c===st.qcat));const sh=[...src].sort(()=>Math.random()-.5).slice(0,10);qz={qs:sh.map(o=>{const others=src.filter(x=>x!==o&&x.he!==o.he).sort(()=>Math.random()-.5).slice(0,3);return{o,ch:[o,...others].sort(()=>Math.random()-.5)}}),i:0,sc:0,ans:null};drawQuiz()};
+const drawQuiz=()=>{const q=qz.qs[qz.i],z=$('quiz');if(!q){z.innerHTML=`<div class="score"><div class="big">${qz.sc}/${qz.qs.length}</div><p>${qz.sc>=8?'¡Golazo! מצוין':qz.sc>=5?'¡Bien! עוד קצת תרגול':'¡Ánimo! נסו שוב'}</p><button class="qnext" id="qagain">חידון חדש</button></div>`;$('qagain').onclick=newQuiz;return}
+ const ask=rev?q.o.he:q.o.es,lab=o=>rev?o.es:o.he;
+ z.innerHTML=`<div class="qhead"><span>שאלה ${qz.i+1} מתוך ${qz.qs.length}</span><span>נקודות: ${qz.sc}</span></div><div class="qbox"><div class="qq"><span class="pl">${rev?'¿Cómo se dice? / איך אומרים':'¿Qué significa? / מה הפירוש'}</span></div><div class="w ${rev?'':'es'}" lang="${rev?'he':'es'}">${E(ask)}</div><div class="opts">${q.ch.map((o,k)=>`<button data-a="${k}" class="${qz.ans===null?'':o===q.o?'ok':qz.ans===k?'no':''}" ${rev?'lang="es" dir="ltr"':''}>${E(lab(o))}</button>`).join('')}</div>${qz.ans!==null?`<button class="qnext" id="qn">${qz.i+1<qz.qs.length?'הבא ←':'לתוצאה'}</button>`:''}</div>`;
+ if(qz.ans===null&&!rev)speak(q.o.es);
+ z.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(qz.ans!==null)return;qz.ans=+b.dataset.a;if(q.ch[qz.ans]===q.o){qz.sc++;known.add(q.o.id);save()}else speak(q.o.es);drawQuiz()});
+ const n=$('qn');if(n)n.onclick=()=>{qz.i++;qz.ans=null;drawQuiz()}};
+$('qcat').onchange=e=>{st.qcat=e.target.value;newQuiz();snap()};
+$('qdir').onclick=e=>{rev=!rev;e.currentTarget.setAttribute('aria-pressed',rev);e.currentTarget.textContent=rev?'עברית ← ספרדית':'ספרדית ← עברית';newQuiz()};
+// state
+const snap=()=>{try{localStorage.setItem('rmEs.view',JSON.stringify(st))}catch(e){}};
+const start=d=>{let s=d&&d.tab?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('rmEs.view')||'null')}catch(e){}}if(s)Object.assign(st,s);$('fcat').value=st.fcat;$('qcat').value=st.qcat;drawList();prog();showTab(st.tab)};
+const _show=showTab;
+window.claude?.hot?.snapshot?.(()=>({...st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',snap));
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
